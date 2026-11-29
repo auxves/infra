@@ -4,7 +4,14 @@
       cfg = config.apps.forgejo;
     in
     {
+      imports = [ inputs.self.modules.nixos.forgejo-runner ];
+
       apps.forgejo = {
+        settings.runner = {
+          runner.capacity = 5;
+          runner.fetch_interval = "10s";
+        };
+
         volumes = {
           forgejo = { type = "zfs"; };
         };
@@ -48,5 +55,9 @@
 
   flake.modules.nixos.harpy = {
     imports = [ inputs.self.modules.nixos.forgejo-runner ];
+
+    apps.forgejo.settings.runner = {
+      runner.capacity = 2;
+    };
   };
 }
