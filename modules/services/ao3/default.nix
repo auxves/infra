@@ -25,7 +25,7 @@
           archival = {
             autoStart = false;
 
-            image = "forge.auxves.dev/arno/ao3-cli:v0.2.6@sha256:3bbbfd178b4e46a15046d7a0873ae48977992bf6aaa072ff040d19c6b3396597";
+            image = "forge.auxves.dev/arno/ao3-cli:v0.3.0@sha256:6933156d9b34a4c4d1fab47f8cb5c1d0de6468a7c053984911986db339e62a58";
 
             environment = {
               LOG_LEVEL = "DEBUG";
