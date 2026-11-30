@@ -92,7 +92,7 @@
               };
 
               podman = {
-                image = "quay.io/podman/stable:v6.2.0";
+                image = "quay.io/podman/stable:v6.2.1";
                 user = "root";
                 extraOptions = [ "--privileged" ];
                 cmd = [ "podman" "system" "service" "-t=0" "tcp://0.0.0.0:2375" ];
