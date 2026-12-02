@@ -1,0 +1,23 @@
+{ inputs, ... }: {
+  imports = [ inputs.treefmt-nix.flakeModule ];
+
+  perSystem = { ... }: {
+    treefmt = {
+      programs.nixpkgs-fmt.enable = true;
+      programs.yamlfmt = {
+        enable = true;
+        settings.formatter.retain_line_breaks = true;
+      };
+      programs.prettier = {
+        enable = true;
+        includes = [ "*.json" ];
+      };
+      programs.shfmt = {
+        enable = true;
+        indent_size = 2;
+      };
+
+      settings.excludes = [ "**/secrets.yaml" ];
+    };
+  };
+}

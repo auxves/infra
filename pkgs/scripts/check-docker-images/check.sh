@@ -7,10 +7,10 @@ docker_ref() {
   local digest=""
 
   case "$image" in
-    *@*)
-      digest=${image##*@}
-      name=${image%@*}
-      ;;
+  *@*)
+    digest=${image##*@}
+    name=${image%@*}
+    ;;
   esac
 
   if [ -n "$digest" ] && [[ ${name##*/} == *:* ]]; then
@@ -23,8 +23,8 @@ docker_ref() {
     qualified="docker.io/library/$name"
   else
     case "$first" in
-      *.* | *:* | localhost) qualified=$name ;;
-      *) qualified="docker.io/$name" ;;
+    *.* | *:* | localhost) qualified=$name ;;
+    *) qualified="docker.io/$name" ;;
     esac
   fi
 
@@ -57,7 +57,7 @@ check_image() {
 
   local pin=""
   case "$ref" in
-    *@sha256:*) pin=${ref##*@} ;;
+  *@sha256:*) pin=${ref##*@} ;;
   esac
 
   local fetched=0

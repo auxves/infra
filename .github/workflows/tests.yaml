@@ -19,5 +19,8 @@ jobs:
       - name: Check Flake
         run: nix flake check --print-build-logs
 
+      - name: Check Formatting
+        run: nix fmt -- --fail-on-change
+
       - name: Check Docker Images
         run: nix run .#scripts.check-docker-images

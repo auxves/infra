@@ -24,6 +24,8 @@ outrank observed habits. If the repo is inconsistent, follow the most recent or 
 pattern in the area you're editing, or ask. Deviate only for a good reason (security,
 correctness, documented deprecation, explicit instruction), and say why.
 
+**Format.** Format nix files with nixpkgs-fmt before committing.
+
 **Verify.** Turn tasks into checkable goals: "fix the bug" becomes "write a test that
 reproduces it, then make it pass." For multi-step work, state a short plan with a check
 per step, then loop until each check passes.
