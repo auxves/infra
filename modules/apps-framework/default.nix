@@ -102,7 +102,7 @@
         };
       };
 
-      traefikRouterOptions = { name, config, app, ingress, ... }: {
+      traefikRouterOptions = { app, ingress, ... }: {
         freeformType = lib.types.attrsOf (with lib.types; oneOf [ str int ]);
 
         options = with lib; {

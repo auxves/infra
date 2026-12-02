@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.home = { lib, config, ... }: {
+  flake.modules.nixos.home = { ... }: {
     imports = [
       inputs.home-manager.nixosModules.home-manager
     ];
@@ -10,7 +10,7 @@
     };
   };
 
-  flake.modules.darwin.home = { lib, config, ... }: {
+  flake.modules.darwin.home = { ... }: {
     imports = [
       inputs.home-manager.darwinModules.home-manager
     ];

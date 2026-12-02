@@ -4,7 +4,7 @@ let
 in
 {
   flake.overlays = {
-    default = final: prev:
+    default = _final: prev:
       withSystem prev.stdenv.hostPlatform.system ({ config, ... }: config.legacyPackages);
 
     all = inputs.nixpkgs.lib.composeManyExtensions [

@@ -6,7 +6,7 @@
     {
       sops.secrets."bichon/env" = { };
 
-      apps.bichon = { lib', ... }: {
+      apps.bichon = { ... }: {
         volumes = {
           data = { type = "zfs"; };
         };

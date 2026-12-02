@@ -1,5 +1,5 @@
 { ... }: {
-  flake.modules.homeManager.yabai = { config, lib, pkgs, ... }:
+  flake.modules.homeManager.yabai = { lib, pkgs, ... }:
     let
       options = {
         mouse_follows_focus = "off";

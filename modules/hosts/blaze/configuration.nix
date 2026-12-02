@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.darwin.blaze = { config, ... }: {
+  flake.modules.darwin.blaze = { ... }: {
     imports = with inputs.self.modules.darwin; [
       default
 

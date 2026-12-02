@@ -394,7 +394,7 @@
         mkService =
           name: container:
           let
-            dependsOn = lib.attrsets.mapAttrsToList (k: v: "${v.serviceName}.service") (
+            dependsOn = lib.attrsets.mapAttrsToList (_k: v: "${v.serviceName}.service") (
               lib.attrsets.getAttrs container.dependsOn cfg.containers
             );
             escapedName = escapeShellArg name;
@@ -430,8 +430,8 @@
               cfg.backend == "podman" && effectiveUser != "root" && config.users.users.${effectiveUser}.linger;
           in
           lib.mkMerge [
-            ({
-              wantedBy = [ ] ++ optional (container.autoStart) "multi-user.target";
+            {
+              wantedBy = optional container.autoStart "multi-user.target";
               wants =
                 lib.optional (container.imageFile == null && container.imageStream == null) "network-online.target"
                 ++ lib.optionals dependOnLingerService [ "linger-users.service" ];
@@ -495,8 +495,8 @@
                 ++ map (v: "-v ${escapeShellArg v}") container.volumes
                 ++ (mapAttrsToList (k: v: "-l ${escapeShellArg k}=${escapeShellArg v}") container.labels)
                 ++ optional (container.workdir != null) "-w ${escapeShellArg container.workdir}"
-                ++ optional (container.privileged) "--privileged"
-                ++ optional (container.autoRemoveOnStop) "--rm"
+                ++ optional container.privileged "--privileged"
+                ++ optional container.autoRemoveOnStop "--rm"
                 ++ mapAttrsToList (k: _: "--cap-add=${escapeShellArg k}") (
                   filterAttrs (_: v: v == true) container.capabilities
                 )
@@ -556,7 +556,7 @@
                 User = effectiveUser;
                 RuntimeDirectory = escapedName;
               };
-            })
+            }
             container.service
           ];
 
@@ -569,7 +569,7 @@
             backend = "docker";
             containers = lib.mapAttrs
               (
-                n: v:
+                _n: v:
                   removeAttrs
                     (
                       v

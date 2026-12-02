@@ -1,5 +1,5 @@
 { ... }: {
-  flake.modules.nixos.podman = { lib, config, ... }: {
+  flake.modules.nixos.podman = { ... }: {
     networking.firewall.interfaces."podman+".allowedUDPPorts = [ 53 5353 ];
 
     virtualisation.podman = {

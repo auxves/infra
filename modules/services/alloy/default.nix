@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.alloy = { config, lib, ... }:
+  flake.modules.nixos.alloy = { config, ... }:
     let
       cfg = config.apps.alloy;
     in

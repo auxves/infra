@@ -61,7 +61,7 @@ let
     { name = "zones"; path = zoneDir; }
   ];
 
-  octodns-with-providers = octodns.withProviders (ps: [ octodns.providers.cloudflare ]);
+  octodns-with-providers = octodns.withProviders (_ps: [ octodns.providers.cloudflare ]);
 in
 writeShellApplication {
   name = "deploy-dns";

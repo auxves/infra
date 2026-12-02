@@ -6,7 +6,7 @@
     {
       sops.secrets."open-webui/env" = { };
 
-      apps.open-webui = { lib', ... }: {
+      apps.open-webui = { ... }: {
         volumes = {
           data = { type = "zfs"; };
         };

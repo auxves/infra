@@ -22,9 +22,7 @@ jobs:
   deploy:
     name: Deploy
     if: >
-      github.event.label.name == 'testing requested' &&
-      github.event.pull_request.state == 'open' &&
-      github.event.sender.login == 'auxves'
+      github.event.label.name == 'testing requested' && github.event.pull_request.state == 'open' && github.event.sender.login == 'auxves'
     runs-on: ubuntu-latest
     environment: Staging
     concurrency:
