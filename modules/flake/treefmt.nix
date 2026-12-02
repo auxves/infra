@@ -4,16 +4,20 @@
   perSystem = { ... }: {
     treefmt = {
       programs.nixpkgs-fmt.enable = true;
+
       programs.yamlfmt = {
         enable = true;
         settings.formatter.retain_line_breaks = true;
       };
+
       programs.prettier = {
         enable = true;
         includes = [ "*.json" ];
       };
+
       programs.shfmt = {
         enable = true;
+        simplify = true;
         indent_size = 2;
       };
 
