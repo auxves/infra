@@ -10,6 +10,8 @@
 
     import-tree.url = "github:vic/import-tree";
 
+    pkgs-by-name.url = "github:drupol/pkgs-by-name-for-flake-parts";
+
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 

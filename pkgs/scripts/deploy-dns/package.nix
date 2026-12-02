@@ -1,4 +1,10 @@
-{ self, lib, formats, linkFarm }:
+{ inputs
+, lib
+, writeShellApplication
+, linkFarm
+, formats
+, octodns
+}:
 let
   yaml = formats.yaml { };
 
@@ -6,12 +12,12 @@ let
     let parts = lib.splitString "." fqdn;
     in lib.concatStringsSep "." (lib.drop (builtins.length parts - 2) parts);
 
-  zones = lib.unique (builtins.map zoneOf (builtins.attrNames self.dns.records));
+  zones = lib.unique (builtins.map zoneOf (builtins.attrNames inputs.self.dns.records));
 
   calculateZone = name:
     lib.mapAttrs'
       (domain: records: lib.nameValuePair (lib.removeSuffix ".${name}" domain) records)
-      (lib.filterAttrs (domain: _: lib.hasSuffix ".${name}" domain) self.dns.records);
+      (lib.filterAttrs (domain: _: lib.hasSuffix ".${name}" domain) inputs.self.dns.records);
 
   zoneConfigs = lib.genAttrs zones calculateZone;
 
@@ -22,7 +28,7 @@ let
     })
     zoneConfigs);
 
-  config = {
+  octodnsConfig = {
     providers = {
       zones = {
         class = "octodns.provider.yaml.YamlProvider";
@@ -49,8 +55,19 @@ let
       };
     };
   };
+
+  config = linkFarm "octodns-config" [
+    { name = "octodns.yaml"; path = yaml.generate "octodns.yaml" octodnsConfig; }
+    { name = "zones"; path = zoneDir; }
+  ];
+
+  octodns-with-providers = octodns.withProviders (ps: [ octodns.providers.cloudflare ]);
 in
-linkFarm "octodns-config" [
-  { name = "octodns.yaml"; path = yaml.generate "octodns.yaml" config; }
-  { name = "zones"; path = zoneDir; }
-]
+writeShellApplication {
+  name = "deploy-dns";
+  text = ''
+    exec ${octodns-with-providers}/bin/octodns-sync --config-file=${config.entries."octodns.yaml"} "$@"
+  '';
+
+  passthru.config = config;
+}

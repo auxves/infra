@@ -1,12 +1,17 @@
-{ lib
-, runCommand
-, cacert
+{ inputs
+, lib
+, writeText
+, writeShellApplication
+, bash
+, coreutils
+, findutils
+, gnugrep
 , jq
 , skopeo
-, writeText
+, cacert
 }:
 let
-  hosts = lib.internal.filterHosts (host: host.variant == "nixos");
+  hosts = inputs.self.lib.filterHosts (host: host.variant == "nixos");
 
   ociPlatforms = {
     "x86_64-linux" = "linux/amd64";
@@ -17,13 +22,13 @@ let
     let
       system = host.cfg.nixpkgs.hostPlatform.system;
     in
-    ociPlatforms.${system}
-      or (throw "docker-images: no OCI platform mapping for system ${system}");
+      ociPlatforms.${system}
+        or (throw "check-docker-images: no OCI platform mapping for system ${system}");
 
   pairsForHost = host:
     map
       (image: { inherit image; platform = platformForHost host; })
-      (lib.internal.containerImagesForHost host);
+      (inputs.self.lib.containerImagesForHost host);
 
   grouped = lib.groupBy (pair: pair.image)
     (lib.concatMap pairsForHost hosts);
@@ -43,16 +48,20 @@ let
 
   imageList = writeText "docker-images.txt" (lib.concatStringsSep "\n" lines);
 in
-runCommand "docker-images"
-{
-  nativeBuildInputs = [ jq skopeo ];
+writeShellApplication {
+  name = "check-docker-images";
 
-  __noChroot = true;
+  runtimeInputs = [
+    bash
+    coreutils
+    findutils
+    gnugrep
+    jq
+    skopeo
+  ];
 
-  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-
-  meta.platforms = lib.platforms.linux;
-} ''
-  bash ${./check.sh} ${imageList}
-  touch $out
-''
+  text = ''
+    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+    bash ${./check.sh} ${imageList}
+  '';
+}

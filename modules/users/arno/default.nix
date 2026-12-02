@@ -36,7 +36,7 @@
       system.primaryUser = "arno";
 
       launchd.user.envVariables = {
-        PATH = inputs.self.lib.internal.replaceAll
+        PATH = inputs.self.lib.replaceAll
           {
             "$HOME" = config.home-manager.users.arno.home.homeDirectory;
             "$USER" = "arno";

@@ -22,7 +22,7 @@ let
       sops.secrets."builders/key".sopsFile = "${inputs.self}/modules/hosts/secrets.yaml";
 
       nix = {
-        buildMachines = map toMachine (inputs.self.lib.internal.filterHosts isBuilder);
+        buildMachines = map toMachine (inputs.self.lib.filterHosts isBuilder);
         distributedBuilds = true;
         settings.builders-use-substitutes = true;
       };

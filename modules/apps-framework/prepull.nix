@@ -1,7 +1,7 @@
 { inputs, ... }: {
   flake.modules.nixos.apps-framework = { lib, config, pkgs, ... }:
     let
-      images = inputs.self.lib.internal.collectContainerImages config.apps (container: container.prepull);
+      images = inputs.self.lib.collectContainerImages config.apps (container: container.prepull);
 
       pullScript = pkgs.writeShellApplication {
         name = "prepull-container-images";
