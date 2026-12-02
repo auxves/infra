@@ -1,7 +1,7 @@
-{ inputs, lib, ... }: {
+{ self, lib, ... }: {
   perSystem = { pkgs, ... }:
     let
-      internal = inputs.self.lib.internal;
+      internal = self.lib.internal;
 
       hosts = internal.filterHosts (host: host.variant == "nixos");
 
@@ -15,7 +15,7 @@
           system = host.cfg.nixpkgs.hostPlatform.system;
         in
           ociPlatforms.${system}
-            or (throw "docker-images: no OCI platform mapping for system ${system}");
+            or (throw "docker-images-check: no OCI platform mapping for system ${system}");
 
       pairsForHost = host:
         map
@@ -41,20 +41,24 @@
       imageList = pkgs.writeText "docker-images.txt" (lib.concatStringsSep "\n" lines);
     in
     {
-      checks = lib.optionalAttrs pkgs.stdenv.isLinux {
-        docker-images = pkgs.runCommand "docker-images"
-          {
-            nativeBuildInputs = [ pkgs.jq pkgs.skopeo ];
+      packages.docker-images-check = pkgs.writeShellApplication {
+        name = "docker-images-check";
 
-            __noChroot = true;
+        runtimeInputs = with pkgs; [
+          bash
+          coreutils
+          findutils
+          gnugrep
+          jq
+          skopeo
+        ];
 
-            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-
-            meta.platforms = lib.platforms.linux;
-          } ''
-          bash ${./docker-images/check.sh} ${imageList}
-          touch $out
+        text = ''
+          export SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
+          bash ${./docker-images-check/check.sh} ${imageList}
         '';
+
+        meta.platforms = lib.platforms.linux;
       };
     };
 }
