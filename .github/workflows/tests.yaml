@@ -20,4 +20,4 @@ jobs:
         run: nix flake check --print-build-logs --option sandbox relaxed
 
       - name: Check Docker Images
-        run: nix run .#docker-images-check
+        run: nix run .#scripts.check-docker-images

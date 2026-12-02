@@ -29,8 +29,8 @@
 
             volumes = [
               "${cfg.volumes.forgejo.path}:/data"
-              "${pkgs.forgejo-github-theme}/public:/data/gitea/public:ro"
-              "${pkgs.forgejo-github-theme}/templates:/data/gitea/templates:ro"
+              "${pkgs.forgejo-themes.github}/public:/data/gitea/public:ro"
+              "${pkgs.forgejo-themes.github}/templates:/data/gitea/templates:ro"
             ];
           };
         };

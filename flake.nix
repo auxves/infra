@@ -10,6 +10,8 @@
 
     import-tree.url = "github:vic/import-tree";
 
+    pkgs-by-name.url = "github:drupol/pkgs-by-name-for-flake-parts";
+
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -33,10 +35,5 @@
     sops.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-    imports = [
-      (inputs.import-tree ./modules)
-      (inputs.import-tree ./packages)
-    ];
-  };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

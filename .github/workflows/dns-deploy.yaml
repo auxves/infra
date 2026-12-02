@@ -23,4 +23,4 @@ jobs:
       - name: Deploy DNS Records
         env:
           CF_DNS_API_TOKEN: ${{ secrets.CF_DNS_API_TOKEN }}
-        run: nix run .#deploy-dns -- --doit
+        run: nix run .#scripts.deploy-dns -- --doit
