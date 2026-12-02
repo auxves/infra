@@ -4,6 +4,7 @@
   perSystem = { ... }: {
     treefmt = {
       programs.nixpkgs-fmt.enable = true;
+      programs.deadnix.enable = true;
 
       programs.yamlfmt = {
         enable = true;

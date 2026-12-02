@@ -19,7 +19,7 @@
       programs.command-not-found.enable = false;
     };
 
-    darwin.default = { lib, ... }: {
+    darwin.default = { ... }: {
       imports = with inputs.self.modules.darwin; [
         nix
         shell

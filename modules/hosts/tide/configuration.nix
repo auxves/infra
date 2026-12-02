@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.tide = { config, ... }: {
+  flake.modules.nixos.tide = { ... }: {
     imports = with inputs.self.modules.nixos; [
       default
 
@@ -73,5 +73,5 @@
     system.stateVersion = "23.05";
   };
 
-  flake.modules.homeManager.tide = { config, ... }: { };
+  flake.modules.homeManager.tide = { ... }: { };
 }

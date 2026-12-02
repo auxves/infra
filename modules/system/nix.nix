@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  nix = { lib, config, pkgs, ... }: {
+  nix = { lib, config, ... }: {
     nix = {
       settings = {
         experimental-features = [ "nix-command" "flakes" "auto-allocate-uids" ];

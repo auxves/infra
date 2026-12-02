@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.users-arno = { lib, config, ... }: {
+  flake.modules.nixos.users-arno = { ... }: {
     imports = [
       inputs.self.modules.nixos.home
     ];
@@ -18,7 +18,7 @@
     };
   };
 
-  flake.modules.darwin.users-arno = { lib, config, ... }: {
+  flake.modules.darwin.users-arno = { config, ... }: {
     imports = [
       inputs.self.modules.darwin.home
     ];

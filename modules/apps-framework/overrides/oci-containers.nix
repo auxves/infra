@@ -394,7 +394,7 @@
         mkService =
           name: container:
           let
-            dependsOn = lib.attrsets.mapAttrsToList (k: v: "${v.serviceName}.service") (
+            dependsOn = lib.attrsets.mapAttrsToList (_k: v: "${v.serviceName}.service") (
               lib.attrsets.getAttrs container.dependsOn cfg.containers
             );
             escapedName = escapeShellArg name;
@@ -569,7 +569,7 @@
             backend = "docker";
             containers = lib.mapAttrs
               (
-                n: v:
+                _n: v:
                   removeAttrs
                     (
                       v

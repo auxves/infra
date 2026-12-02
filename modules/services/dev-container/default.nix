@@ -7,7 +7,7 @@
       { type = "AAAA"; value = addrs.v6; }
     ];
 
-  flake.modules.nixos.tide = { config, lib, pkgs, ... }:
+  flake.modules.nixos.tide = { config, pkgs, ... }:
     let
       containerAddress = "10.100.0.2";
       hostAddress = "10.100.0.1";
@@ -148,7 +148,7 @@
       traefik.dynamicConfigs = [ devDynamicConfig ];
     };
 
-  perSystem = { pkgs, lib, ... }: {
+  perSystem = { pkgs, ... }: {
     checks.system-dev-container =
       let
         drv = inputs.self.hosts.tide.cfg.containers.dev-container.config.system.build.toplevel;
