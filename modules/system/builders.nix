@@ -56,8 +56,7 @@ let
 
       supportedFeatures = mkOption {
         type = types.listOf types.str;
-        default = [ ]
-          ++ optionals pkgs.stdenv.isLinux config.nix.settings.system-features
+        default = optionals pkgs.stdenv.isLinux config.nix.settings.system-features
           ++ optionals pkgs.stdenv.isDarwin [ "big-parallel" ];
         description = "Features to enable on remote builders";
       };
