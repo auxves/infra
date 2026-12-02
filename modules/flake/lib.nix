@@ -22,6 +22,4 @@
       };
     };
   };
-
-  flake.overlays = import ../../overlays self;
 }

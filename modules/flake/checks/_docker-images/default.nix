@@ -17,8 +17,8 @@ let
     let
       system = host.cfg.nixpkgs.hostPlatform.system;
     in
-    ociPlatforms.${system}
-      or (throw "docker-images: no OCI platform mapping for system ${system}");
+      ociPlatforms.${system}
+        or (throw "docker-images: no OCI platform mapping for system ${system}");
 
   pairsForHost = host:
     map
