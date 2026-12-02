@@ -16,6 +16,12 @@
         includes = [ "*.json" ];
       };
 
+      programs.shellcheck = {
+        enable = true;
+        severity = "warning";
+        excludes = [ ".envrc" ];
+      };
+
       programs.shfmt = {
         enable = true;
         simplify = true;

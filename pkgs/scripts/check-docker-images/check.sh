@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 results=$(mktemp -d)
 trap 'rm -rf "$results"' EXIT
 
