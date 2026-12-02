@@ -1,6 +1,6 @@
 { ... }: {
   flake.overlays.tools = final: prev: {
-    buildNuModule = final.callPackage ./_buildNuModule { };
-    writeNushellApplication = final.callPackage ./_writeNushellApplication { };
+    buildNuModule = final.callPackage ../../tools/buildNuModule { };
+    writeNushellApplication = final.callPackage ../../tools/writeNushellApplication { };
   };
 }
