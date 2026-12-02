@@ -25,4 +25,4 @@ jobs:
       - name: Dry Update DNS Records
         env:
           CF_DNS_API_TOKEN: ${{ secrets.CF_DNS_API_TOKEN_RO }}
-        run: nix run .#scripts.deploy-dns
+        run: nix run .#deploy-dns
