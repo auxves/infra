@@ -23,7 +23,7 @@
             environment = {
               FORGEJO__SERVER__DOMAIN = cfg.ingresses.app.domain;
               FORGEJO__SERVER__ROOT_URL = "https://${cfg.ingresses.app.domain}/";
-              FORGEJO__UI__THEMES = "forgejo-auto,forgejo-light,forgejo-dark,gitea-auto,gitea-light,gitea-dark,github-auto,github-light,github-dark,github-soft-dark";
+              FORGEJO__UI__THEMES = "forgejo-auto,forgejo-light,forgejo-dark,gitea-auto,gitea-light,gitea-dark,github-auto,github-light,github-dark,github-soft-dark,github-colorblind-auto,github-colorblind-light,github-colorblind-dark";
               FORGEJO__UI__DEFAULT_THEME = "github-auto";
             };
 
