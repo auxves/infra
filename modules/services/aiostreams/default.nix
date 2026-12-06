@@ -34,7 +34,7 @@
           };
 
           stremthru = {
-            image = "muniftanjim/stremthru:0.105.4@sha256:947cfcb2601c67f2f21eb11bd1ea1e555889cec9e0b347cefd0c63754b9c641a";
+            image = "muniftanjim/stremthru:0.106.0@sha256:cf2cb61ee80142c102b0a3be73885b528959e04944cc9e0280a8f39401ef53bf";
 
             environment = {
               STREMTHRU_BASE_URL = "http://${cfg.containers.stremthru.fullName}:8080";
