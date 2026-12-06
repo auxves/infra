@@ -33,8 +33,20 @@
       '';
 
       configFile = yaml.generate "runner-config.yml" cfg.settings.runner;
+
+      labels = [
+        "ubuntu-latest:microvm://standard"
+        "standard:microvm://standard"
+        "standard-kvm:microvm://standard-kvm"
+        "large:microvm://large"
+        "large-kvm:microvm://large-kvm"
+        "xlarge:microvm://xlarge"
+        "xlarge-kvm:microvm://xlarge-kvm"
+      ];
     in
     {
+      imports = [ inputs.forgejo-microvm-runner.nixosModules.default ];
+
       config = {
         sops.secrets."forgejo/runner-env" = { };
 
@@ -50,55 +62,116 @@
           config = {
             settings.runner = {
               runner = {
-                capacity = lib.mkDefault 5;
+                capacity = lib.mkDefault 3;
               };
 
-              container = {
-                enable_ipv6 = lib.mkDefault true;
-                force_pull = lib.mkDefault true;
+              plugins.microvm.address = "unix:///run/forgejo-plugins/microvm.sock";
+
+              cache = {
+                enabled = true;
+                dir = "/data/cache";
+                proxy_port = 4000;
+                actions_cache_url_override = "http://172.30.250.2:4000";
               };
             };
 
             volumes = {
-              runner = { type = "ephemeral"; acls = [ "u:1000:rwx" ]; };
+              runner = { type = "ephemeral"; };
+              runner-cache = { type = "ephemeral"; };
             };
 
             containers = {
               runner = {
+                user = "root:root";
                 image = "data.forgejo.org/forgejo/runner:13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015";
 
-                environment = {
-                  DOCKER_HOST = "tcp://${cfg.containers.podman.fullName}:2375";
+                networks = [ "fjm-services:ip=172.30.250.2" ];
 
+                environment = {
                   NAME = config.networking.hostName;
                   INSTANCE = "https://${inputs.self.hosts.tide.cfg.apps.forgejo.ingresses.app.domain}";
 
-                  LABELS = builtins.concatStringsSep "," [
-                    "ubuntu-latest:docker://forge.auxves.dev/actions/runner-base:latest"
-                  ];
+                  LABELS = builtins.concatStringsSep "," labels;
                 };
 
                 environmentFiles = [ config.sops.secrets."forgejo/runner-env".path ];
 
                 volumes = [
                   "${cfg.volumes.runner.path}:/data"
+                  "${cfg.volumes.runner-cache.path}:/data/cache"
                   "${initScript}:/init-runner.sh"
                   "${configFile}:/data/config.yml"
+                  "/run/forgejo-plugins:/run/forgejo-plugins"
                 ];
 
                 cmd = [ "/init-runner.sh" ];
 
-                dependsOn = [ cfg.containers.podman.fullName ];
-              };
-
-              podman = {
-                image = "quay.io/podman/stable:v6.2.1";
-                user = "root";
-                extraOptions = [ "--privileged" ];
-                cmd = [ "podman" "system" "service" "-t=0" "tcp://0.0.0.0:2375" ];
+                service.after = [ "forgejo-microvm-runner.service" ];
               };
             };
           };
+        };
+
+        services.forgejo-microvm-runner = {
+          enable = true;
+          maxConcurrentVMs = cfg.settings.runner.runner.capacity;
+
+          networkAllowlist = [ "172.30.250.0/24" ];
+
+          images = {
+            ci = { };
+          };
+
+          flavors = rec {
+            standard = {
+              image = "ci";
+              vcpu = 2;
+              memMib = 8 * 1024;
+              scratchGib = 40;
+            };
+
+            large = {
+              image = "ci";
+              vcpu = 4;
+              memMib = 16 * 1024;
+              scratchGib = 60;
+            };
+
+            xlarge = {
+              image = "ci";
+              vcpu = 6;
+              memMib = 24 * 1024;
+              scratchGib = 80;
+            };
+
+            standard-kvm = standard // { nestedKvm = true; };
+            large-kvm = large // { nestedKvm = true; };
+            xlarge-kvm = xlarge // { nestedKvm = true; };
+          };
+        };
+
+        nix.settings = {
+          extra-substituters = [ "https://forgejo-microvm-runner.cachix.org" ];
+          extra-trusted-public-keys = [ "forgejo-microvm-runner.cachix.org-1:YHtzbftOj5uGapmkwaccL21nnkvkCsnmMZA4lGJHCVc=" ];
+        };
+
+        systemd.services.podman-network-fjm-services = {
+          wantedBy = [ "multi-user.target" ];
+          after = [ "podman.service" ];
+          path = [ pkgs.podman ];
+
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+          };
+
+          script = ''
+            podman network exists fjm-services || podman network create \
+              --driver bridge \
+              --subnet 172.30.250.0/24 \
+              --gateway 172.30.250.1 \
+              fjm-services
+          '';
         };
       };
     };
