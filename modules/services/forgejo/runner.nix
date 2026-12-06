@@ -76,13 +76,11 @@
             };
 
             volumes = {
-              runner = { type = "ephemeral"; };
-              runner-cache = { type = "ephemeral"; };
+              runner = { type = "ephemeral"; acls = [ "u:1000:rwx" ]; };
             };
 
             containers = {
               runner = {
-                user = "root:root";
                 image = "data.forgejo.org/forgejo/runner:13.3.0@sha256:99467ac759767c1e47088d766dc452d70a64cd737b077e9a374cf97927c2f015";
 
                 networks = [ "fjm-services:ip=172.30.250.2" ];
@@ -98,7 +96,6 @@
 
                 volumes = [
                   "${cfg.volumes.runner.path}:/data"
-                  "${cfg.volumes.runner-cache.path}:/data/cache"
                   "${initScript}:/init-runner.sh"
                   "${configFile}:/data/config.yml"
                   "/run/forgejo-plugins:/run/forgejo-plugins"
@@ -106,11 +103,17 @@
 
                 cmd = [ "/init-runner.sh" ];
 
+                extraOptions = [
+                  "--group-add=${toString config.users.groups.forgejo-microvm.gid}"
+                ];
+
                 service.after = [ "forgejo-microvm-runner.service" ];
               };
             };
           };
         };
+
+        users.groups.forgejo-microvm.gid = 987;
 
         services.forgejo-microvm-runner = {
           enable = true;
