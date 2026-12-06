@@ -175,21 +175,21 @@
             standard = {
               image = "ci";
               vcpu = 2;
-              memMib = 6 * 1024;
+              memMib = 8 * 1024;
               scratchGib = 40;
             };
 
             large = {
               image = "ci";
               vcpu = 4;
-              memMib = 12 * 1024;
+              memMib = 16 * 1024;
               scratchGib = 60;
             };
 
             xlarge = {
               image = "ci";
               vcpu = 6;
-              memMib = 18 * 1024;
+              memMib = 24 * 1024;
               scratchGib = 80;
             };
 
