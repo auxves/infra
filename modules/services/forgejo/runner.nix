@@ -4,7 +4,6 @@
       cfg = config.apps.forgejo;
 
       yaml = pkgs.formats.yaml { };
-      json = pkgs.formats.json { };
 
       initScript = pkgs.writeScript "init-runner.sh" ''
         #!/usr/bin/env sh
@@ -34,37 +33,6 @@
       '';
 
       configFile = yaml.generate "runner-config.yml" cfg.settings.runner;
-
-      zotConfig = json.generate "zot-config.json" {
-        distSpecVersion = "1.1.0";
-
-        storage = {
-          rootDirectory = "/var/lib/zot";
-          gc = true;
-          dedupe = true;
-        };
-
-        http = {
-          address = "0.0.0.0";
-          port = "5000";
-          compat = [ "docker2s2" ];
-        };
-
-        log.level = "info";
-
-        extensions.sync = {
-          enable = true;
-
-          registries = map
-            (url: {
-              urls = [ url ];
-              onDemand = true;
-              tlsVerify = true;
-              preserveDigest = true;
-              content = [{ prefix = "**"; }];
-            }) [ "https://index.docker.io" "https://ghcr.io" "https://quay.io" ];
-        };
-      };
 
       labels = [
         "ubuntu-latest:microvm://standard"
@@ -110,7 +78,6 @@
             volumes = {
               runner = { type = "ephemeral"; };
               runner-cache = { type = "ephemeral"; };
-              zot = { type = "ephemeral"; };
             };
 
             containers = {
@@ -141,21 +108,6 @@
 
                 service.after = [ "forgejo-microvm-runner.service" ];
               };
-
-              zot = {
-                user = "root:root";
-                image = "ghcr.io/project-zot/zot:v2.1.24@sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030";
-
-                networks = [ "fjm-services:ip=172.30.250.3" ];
-
-                volumes = [
-                  "${zotConfig}:/etc/zot/config.json"
-                  "${cfg.volumes.zot.path}:/var/lib/zot"
-                ];
-
-                service.after = [ "podman-network-fjm-services.service" ];
-              };
-
             };
           };
         };
@@ -165,7 +117,6 @@
           maxConcurrentVMs = cfg.settings.runner.runner.capacity;
 
           networkAllowlist = [ "172.30.250.0/24" ];
-          registryMirror = "http://172.30.250.3:5000";
 
           images = {
             ci = { };
