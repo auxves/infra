@@ -8,8 +8,7 @@
 
       apps.forgejo = {
         settings.runner = {
-          runner.capacity = 5;
-          runner.fetch_interval = "10s";
+          runner.capacity = 3;
         };
 
         volumes = {
@@ -56,12 +55,4 @@
         ];
       }];
     };
-
-  flake.modules.nixos.harpy = {
-    imports = [ inputs.self.modules.nixos.forgejo-runner ];
-
-    apps.forgejo.settings.runner = {
-      runner.capacity = 2;
-    };
-  };
 }
