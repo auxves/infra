@@ -1,6 +1,11 @@
-discovery.relabel "metrics" {
-	targets = discovery.relabel.app_labels.output
+// Collect
 
+discovery.docker "local" {
+	host = "unix:///var/run/docker.sock"
+	refresh_interval = "2s"
+}
+
+discovery.relabel "container_metrics" {
 	rule {
 		source_labels = ["__meta_docker_container_label_metrics_enable"]
 		regex         = "true"
@@ -8,8 +13,9 @@ discovery.relabel "metrics" {
 	}
 
 	rule {
-		source_labels = ["__meta_docker_container_label_metrics_job"]
-		target_label  = "job"
+		source_labels = ["__meta_docker_container_name"]
+		regex         = "/(.*)"
+		target_label  = "container"
 	}
 
 	rule {
@@ -30,14 +36,37 @@ discovery.relabel "metrics" {
 		regex         = "(.+)"
 		target_label  = "__metrics_path__"
 	}
+
+	rule {
+		regex  = "__meta_docker_container_label_app_(.+)"
+		action = "labelmap"
+	}
 }
 
 prometheus.scrape "containers" {
-	targets         = discovery.relabel.metrics.output
+	targets         = discovery.relabel.container_metrics.output
 	forward_to      = [prometheus.remote_write.default.receiver]
 	job_name        = "containers"
 	scrape_interval = "15s"
 }
+
+discovery.file "host_metrics" {
+	files            = ["/var/lib/alloy/targets/*.json"]
+	refresh_interval = "15s"
+}
+
+discovery.relabel "host_metrics" {
+	targets = discovery.file.host_metrics.targets
+}
+
+prometheus.scrape "host" {
+	targets         = discovery.relabel.host_metrics.output
+	forward_to      = [prometheus.remote_write.default.receiver]
+	job_name        = "host"
+	scrape_interval = "15s"
+}
+
+// Ship
 
 prometheus.remote_write "default" {
 	endpoint {

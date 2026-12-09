@@ -14,6 +14,10 @@
         }];
       };
 
+      alloy.scrapes.comin = {
+        targets = [ "host.containers.internal:4243" ];
+      };
+
       systemd.services.comin.serviceConfig.LogExtraFields = [ "ALLOY_ENABLE=true" ];
 
       networking.firewall = {
