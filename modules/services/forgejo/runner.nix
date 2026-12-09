@@ -125,7 +125,16 @@
             large-kvm = large // { nestedKvm = true; };
             xlarge-kvm = xlarge // { nestedKvm = true; };
           };
+
+          metrics = {
+            enable = true;
+            listen = "10.88.0.1:9036";
+          };
         };
+
+        # Metrics
+        alloy.scrapes.forgejo-microvm = { targets = [ "host.containers.internal:9036" ]; };
+        networking.firewall.interfaces.podman0.allowedTCPPorts = [ 9036 ];
 
         systemd.services.forgejo-microvm-runner.serviceConfig.LogExtraFields = [ "ALLOY_ENABLE=true" ];
 
