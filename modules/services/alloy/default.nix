@@ -35,7 +35,7 @@
               text = builtins.toJSON [{
                 targets = scrape.targets;
                 labels = scrape.labels // {
-                  service = name;
+                  job = name;
                   node = config.networking.hostName;
                 };
               }];
@@ -59,7 +59,6 @@
               user = "root:root";
 
               environment = {
-                HOSTNAME = config.networking.hostName;
                 PROMETHEUS_DOMAIN = inputs.self.hosts.tide.cfg.apps.prometheus.ingresses.app.domain;
                 LOKI_DOMAIN = inputs.self.hosts.tide.cfg.apps.loki.ingresses.app.domain;
               };
