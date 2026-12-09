@@ -100,4 +100,11 @@
   flake.modules.nixos.harpy = {
     imports = [ inputs.self.modules.nixos.alloy ];
   };
+
+  perSystem = { pkgs, ... }: {
+    checks.alloy-config = pkgs.runCommand "alloy-config" { } ''
+      ${pkgs.unstable.grafana-alloy}/bin/alloy validate ${./config}
+      touch $out
+    '';
+  };
 }
