@@ -102,13 +102,9 @@
   };
 
   perSystem = { pkgs, ... }: {
-    checks.alloy-config = pkgs.runCommand "alloy-config"
-      {
-        nativeBuildInputs = [ pkgs.unstable.grafana-alloy ];
-      }
-      ''
-        alloy validate ${inputs.self}/modules/services/alloy/config
-        touch $out
-      '';
+    checks.alloy-config = pkgs.runCommand "alloy-config" { } ''
+      ${pkgs.unstable.grafana-alloy}/bin/alloy validate ${./config}
+      touch $out
+    '';
   };
 }
