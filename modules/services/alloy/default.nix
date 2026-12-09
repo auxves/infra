@@ -1,13 +1,52 @@
 { inputs, ... }: {
-  flake.modules.nixos.alloy = { config, ... }:
+  flake.modules.nixos.alloy = { config, lib, ... }:
     let
       cfg = config.apps.alloy;
     in
     {
+      options.alloy.scrapes = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.submodule {
+          options = {
+            targets = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              description = "Addresses to scrape, as host:port";
+            };
+
+            labels = lib.mkOption {
+              type = lib.types.attrsOf lib.types.str;
+              default = { };
+              description = "Extra labels to attach to the targets";
+            };
+          };
+        });
+        default = { };
+        description = "Host-service scrape jobs, rendered as JSON target files for Alloy file discovery";
+      };
+
       config = {
         sops.secrets."alloy/env" = {
           sopsFile = "${inputs.self}/modules/hosts/secrets.yaml";
         };
+
+        environment.etc = lib.mapAttrs'
+          (name: scrape: {
+            name = "alloy/targets/${name}.json";
+            value = {
+              text = builtins.toJSON [{
+                targets = scrape.targets;
+                labels = scrape.labels // {
+                  job = name;
+                  node = config.networking.hostName;
+                };
+              }];
+              mode = "0644";
+            };
+          })
+          config.alloy.scrapes;
+
+        systemd.tmpfiles.rules = [
+          "d /etc/alloy/targets 0755 root root -"
+        ];
 
         apps.alloy = {
           volumes = {
@@ -20,7 +59,6 @@
               user = "root:root";
 
               environment = {
-                HOSTNAME = config.networking.hostName;
                 PROMETHEUS_DOMAIN = inputs.self.hosts.tide.cfg.apps.prometheus.ingresses.app.domain;
                 LOKI_DOMAIN = inputs.self.hosts.tide.cfg.apps.loki.ingresses.app.domain;
               };
@@ -32,6 +70,7 @@
                 "/var/log/journal:/var/log/journal:ro"
                 "${cfg.volumes.alloy.path}:/data"
                 "${./config}:/etc/alloy"
+                "/etc/alloy/targets:/var/lib/alloy/targets"
               ];
 
               cmd = [
