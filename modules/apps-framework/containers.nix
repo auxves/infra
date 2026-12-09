@@ -30,8 +30,6 @@
             ingresses;
 
           changes = {
-            serviceName = "podman-${container.fullName}";
-
             podman = { };
 
             labels = {

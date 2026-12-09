@@ -2,53 +2,25 @@
   flake.modules.nixos.forgejo-runner = { config, lib, pkgs, ... }:
     let
       cfg = config.apps.forgejo;
-
-      yaml = pkgs.formats.yaml { };
-
-      initScript = pkgs.writeScript "init-runner.sh" ''
-        #!/usr/bin/env sh
-
-        export LABELS_FILE=".labels"
-        export LABELS_CURRENT="$(cat $LABELS_FILE 2>/dev/null || echo 0)"
-
-        if [ ! -e ".runner" ] || [ "$LABELS" != "$LABELS_CURRENT" ]; then
-            # remove existing registration file, so that changing the labels forces a re-registration
-            rm -f ".runner"
-
-            # perform the registration
-            forgejo-runner register --no-interactive \
-                --instance "$INSTANCE" \
-                --token "$TOKEN" \
-                --name "$NAME" \
-                --labels "$LABELS" \
-                --config /data/config.yml
-
-            # and write back the configured labels
-            echo "$LABELS" > "$LABELS_FILE"
-        fi
-
-        sleep 2
-
-        exec forgejo-runner -c /data/config.yml daemon
-      '';
-
-      configFile = yaml.generate "runner-config.yml" cfg.settings.runner;
-
-      labels = [
-        "ubuntu-latest:microvm://standard"
-        "standard:microvm://standard"
-        "standard-kvm:microvm://standard-kvm"
-        "large:microvm://large"
-        "large-kvm:microvm://large-kvm"
-        "xlarge:microvm://xlarge"
-        "xlarge-kvm:microvm://xlarge-kvm"
-      ];
     in
     {
       imports = [ inputs.forgejo-microvm-runner.nixosModules.default ];
 
       config = {
-        sops.secrets."forgejo/runner-env" = { };
+        sops.secrets."forgejo/runner/uuid" = { };
+        sops.secrets."forgejo/runner/token" = { };
+
+        sops.templates."forgejo/runner-config.yaml" = {
+          content = builtins.toJSON (cfg.settings.runner // {
+            server.connections.forgejo = {
+              url = "https://${inputs.self.hosts.tide.cfg.apps.forgejo.ingresses.app.domain}";
+              uuid = config.sops.placeholder."forgejo/runner/uuid";
+              token = config.sops.placeholder."forgejo/runner/token";
+            };
+          });
+          uid = 1000;
+          restartUnits = [ "${cfg.containers.runner.serviceName}.service" ];
+        };
 
         apps.forgejo = {
           options.settings = {
@@ -63,6 +35,17 @@
             settings.runner = {
               runner = {
                 capacity = lib.mkDefault 3;
+
+                labels = [
+                  "ubuntu-latest:microvm://standard"
+                  "standard:microvm://standard"
+                  "standard-kvm:microvm://standard-kvm"
+                  "large:microvm://large"
+                  "large-kvm:microvm://large-kvm"
+                  "xlarge:microvm://xlarge"
+                  "xlarge-kvm:microvm://xlarge-kvm"
+                  "fjm-env-kvm:microvm://xlarge-kvm"
+                ];
               };
 
               plugins.microvm.address = "unix:///run/forgejo-plugins/microvm.sock";
@@ -85,23 +68,13 @@
 
                 networks = [ "fjm-services:ip=172.30.250.2" ];
 
-                environment = {
-                  NAME = config.networking.hostName;
-                  INSTANCE = "https://${inputs.self.hosts.tide.cfg.apps.forgejo.ingresses.app.domain}";
-
-                  LABELS = builtins.concatStringsSep "," labels;
-                };
-
-                environmentFiles = [ config.sops.secrets."forgejo/runner-env".path ];
-
                 volumes = [
                   "${cfg.volumes.runner.path}:/data"
-                  "${initScript}:/init-runner.sh"
-                  "${configFile}:/data/config.yml"
+                  "${config.sops.templates."forgejo/runner-config.yaml".path}:/data/config.yml"
                   "/run/forgejo-plugins:/run/forgejo-plugins"
                 ];
 
-                cmd = [ "/init-runner.sh" ];
+                cmd = [ "forgejo-runner" "daemon" "--config=config.yml" ];
 
                 extraOptions = [
                   "--group-add=${toString config.users.groups.forgejo-microvm.gid}"
@@ -118,6 +91,7 @@
         services.forgejo-microvm-runner = {
           enable = true;
           maxConcurrentVMs = cfg.settings.runner.runner.capacity;
+          serviceUid = 991;
 
           networkAllowlist = [ "172.30.250.0/24" ];
 
@@ -129,22 +103,22 @@
             standard = {
               image = "ci";
               vcpu = 2;
-              memMib = 8 * 1024;
-              scratchGib = 40;
+              memMib = 4 * 1024;
+              scratchGib = 50;
             };
 
             large = {
               image = "ci";
               vcpu = 4;
-              memMib = 16 * 1024;
-              scratchGib = 60;
+              memMib = 8 * 1024;
+              scratchGib = 70;
             };
 
             xlarge = {
               image = "ci";
-              vcpu = 6;
-              memMib = 24 * 1024;
-              scratchGib = 80;
+              vcpu = 4;
+              memMib = 16 * 1024;
+              scratchGib = 100;
             };
 
             standard-kvm = standard // { nestedKvm = true; };
@@ -152,6 +126,8 @@
             xlarge-kvm = xlarge // { nestedKvm = true; };
           };
         };
+
+        systemd.services.forgejo-microvm-runner.serviceConfig.LogExtraFields = [ "ALLOY_ENABLE=true" ];
 
         nix.settings = {
           extra-substituters = [ "https://forgejo-microvm-runner.cachix.org" ];

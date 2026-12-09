@@ -30,7 +30,7 @@
         };
       };
 
-      containerOptions = { name, app, ... }: {
+      containerOptions = { config, name, app, ... }: {
         options = with lib; builtins.removeAttrs
           (options.virtualisation.oci-containers.containers.type.getSubOptions [ ])
           [ "_module" ] // {
@@ -44,6 +44,13 @@
           fullName = mkOption {
             type = types.str;
             default = if name == app.name then app.name else "${app.name}-${name}";
+            readOnly = true;
+            description = "The full name of the container as seen by podman";
+          };
+
+          serviceName = mkOption {
+            type = types.str;
+            default = "podman-${config.fullName}";
             readOnly = true;
             description = "The full name of the container as seen by podman";
           };

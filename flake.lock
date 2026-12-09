@@ -159,11 +159,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796600299,
-        "narHash": "sha256-dgnm1xskYttwzpjeTW6hH40uXRi7TMJ85b4HtCbFAf4=",
+        "lastModified": 1796776092,
+        "narHash": "sha256-LpVU0Uz3wR9U45Pd7JRbATWY20eN5+AKUKXFp8+8+tQ=",
         "ref": "refs/heads/main",
-        "rev": "b9e772bbd6e6e58d08a171a90fca6d6230dc7121",
-        "revCount": 86,
+        "rev": "855be45051739e32cee6a8e605220cb31850aefd",
+        "revCount": 118,
         "type": "git",
         "url": "https://forge.auxves.dev/actions/forgejo-microvm-runner.git"
       },
