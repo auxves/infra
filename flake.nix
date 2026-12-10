@@ -37,7 +37,7 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    forgejo-microvm-runner.url = "git+https://forge.auxves.dev/actions/forgejo-microvm-runner.git";
+    forgejo-microvm-runner.url = "git+https://forge.auxves.dev/actions/forgejo-microvm-runner.git?ref=refs/tags/v0.1.0";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
