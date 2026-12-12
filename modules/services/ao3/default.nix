@@ -15,7 +15,7 @@
 
         containers = {
           pocketbase = {
-            image = "ghcr.io/muchobien/pocketbase:0.40.6@sha256:9a0be68a80ca1348ba8d15f217b3f983be4c094b3c571a09b3ebdeb357259338";
+            image = "ghcr.io/muchobien/pocketbase:0.43.1@sha256:b3e964867b4a3656095548157157cc0df4b2cf07b691a869b2b19fe0f3baadc7";
 
             volumes = [
               "${cfg.volumes.pocketbase.path}:/pb_data"
