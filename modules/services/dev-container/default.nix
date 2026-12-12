@@ -94,7 +94,7 @@
           virtualisation.oci-containers = {
             backend = "podman";
             containers.traefik = {
-              image = "traefik:v3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a";
+              image = "traefik:v3.8.2@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531";
               ports = [ "80:80/tcp" ];
               volumes = [ "/run/podman/podman.sock:/var/run/docker.sock:ro" ];
               cmd = [
