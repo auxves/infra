@@ -13,7 +13,7 @@
 
         containers = {
           pocket-id = {
-            image = "ghcr.io/pocket-id/pocket-id:v2.19.3@sha256:189e03bb73bb86d7108fe81cbe2237c408cff2176b14cd7a39cc12a2ee8b2762";
+            image = "ghcr.io/pocket-id/pocket-id:v3.1.0@sha256:89d9e93bd17d938421e803efa8b36053586718e261dcb4417be010abb823d958";
 
             volumes = [
               "${cfg.volumes.data.path}:/app/data"
