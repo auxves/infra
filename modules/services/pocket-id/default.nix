@@ -8,7 +8,7 @@
 
       apps.pocket-id = {
         volumes = {
-          data = { type = "zfs"; };
+          data = { type = "zfs"; acls = [ "u:65532:rwx" ]; };
         };
 
         containers = {
@@ -22,8 +22,6 @@
             environment = {
               APP_URL = "https://${cfg.ingresses.app.domain}";
               TRUST_PROXY = "true";
-              PUID = "0";
-              PGID = "0";
             };
 
             environmentFiles = [ config.sops.secrets."pocket-id/env".path ];
