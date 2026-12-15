@@ -1,26 +1,26 @@
 { fetchurl, runCommand }:
 let
   themeBase = fetchurl {
-    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.7.0/theme-github-base.tar.gz";
-    sha256 = "242edaae409735509fc362e6676d4332099bb3eedf22a2f37a64d2358d655aa8";
+    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.8.0/theme-github-base.tar.gz";
+    sha256 = "11882865ff67a1db48bd66316f13006690b59d945f31211e9265f1b9a48906ac";
   };
 
   themeAccessibility = fetchurl {
-    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.7.0/theme-github-accessibility.tar.gz";
-    sha256 = "baeaf759895bc9174b67a741a144c65c44a8d63f82ac1141de693d76671ff14c";
+    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.8.0/theme-github-accessibility.tar.gz";
+    sha256 = "6db344fd24e6a2a02f2572b30c31874091aeaf3e1d9aef1b72f786faaaeca519";
   };
 
   themeTemplates = fetchurl {
-    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.7.0/theme-github-templates.tar.gz";
-    sha256 = "6c513320584fc3d77b11c59e4dfb97b14279a4e09154c44768772a1d9e0cc2c3";
+    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.8.0/theme-github-templates.tar.gz";
+    sha256 = "a4f3f23688c5636c45188536b9f730e8e3d49cf96e779e19966757aa6a6c1b32";
   };
 
   themeWording = fetchurl {
-    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.7.0/theme-github-wording.tar.gz";
-    sha256 = "19b2eda2edf2733e30823784b398957393c9d3c0add77e040d496567e06ede6d";
+    url = "https://github.com/whereareiam/forgejo-github-theme/releases/download/1.8.0/theme-github-wording.tar.gz";
+    sha256 = "ed7eb0913a7909a42200e865fc0c66df22b096d7121a6086c190d9ab3636bf42";
   };
 in
-runCommand "forgejo-github-theme-1.7.0" { } ''
+runCommand "forgejo-github-theme-1.8.0" { } ''
   mkdir -p $out
   tar -xzf ${themeTemplates} -C $out
   tar -xzf ${themeWording} -C $out
