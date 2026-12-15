@@ -3,6 +3,13 @@
     services.zfs = {
       autoScrub.enable = true;
       trim.enable = true;
+      zed.settings.ZED_SYSLOG_SUBCLASS_EXCLUDE = "history_event";
+    };
+
+    environment.etc."zfs/zed.d/all-syslog.sh".enable = false;
+    environment.etc."zfs/zed.d/all-journal.sh" = {
+      source = ./all-journal.sh;
+      mode = "0755";
     };
 
     services.sanoid = {
@@ -56,6 +63,13 @@
     services.zfs = {
       autoScrub.enable = true;
       trim.enable = true;
+      zed.settings.ZED_SYSLOG_SUBCLASS_EXCLUDE = "history_event";
+    };
+
+    environment.etc."zfs/zed.d/all-syslog.sh".enable = false;
+    environment.etc."zfs/zed.d/all-journal.sh" = {
+      source = ./all-journal.sh;
+      mode = "0755";
     };
 
     users.groups.syncoid = { };
