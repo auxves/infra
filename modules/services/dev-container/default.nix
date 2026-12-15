@@ -52,6 +52,7 @@
 
       containers.dev-container = {
         autoStart = true;
+        restartIfChanged = false;
         privateNetwork = true;
         hostAddress = hostAddress;
         localAddress = containerAddress;
@@ -68,6 +69,8 @@
           ];
 
           system.stateVersion = "26.05";
+
+          nix.registry = lib.mkForce (lib.mapAttrs (_: value: { flake = value; }) inputs.self.inputs);
 
           networking.useDHCP = false;
           networking.defaultGateway = hostAddress;
@@ -134,9 +137,12 @@
         };
       };
 
-      systemd.services."container@dev-container".serviceConfig = {
-        MemoryMax = "16G";
-        CPUQuota = "200%";
+      systemd.services."container@dev-container" = {
+        reloadIfChanged = true;
+        serviceConfig = {
+          MemoryMax = "16G";
+          CPUQuota = "200%";
+        };
       };
 
       # Fix issue with networkd messing up host networking
