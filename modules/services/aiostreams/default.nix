@@ -16,7 +16,7 @@
 
         containers = {
           aiostreams = {
-            image = "ghcr.io/viren070/aiostreams:v2.39.1@sha256:2ffa22fa1af4d259e5ee0c451afa48e7bfe7695d46ec73dfcfdc2bcac3b0371b";
+            image = "ghcr.io/viren070/aiostreams:v2.39.2@sha256:372af7fc6d6a9c548bd1af6ae4d91fe86727b86eb2912fa075716d1535394a4d";
 
             environment = {
               BASE_URL = "https://${cfg.ingresses.app.domain}";
