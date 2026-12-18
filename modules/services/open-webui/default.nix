@@ -13,7 +13,7 @@
 
         containers = {
           open-webui = {
-            image = "ghcr.io/open-webui/open-webui:v0.13.5@sha256:e0dc5a8bf5c71cadf339d1e7b9408b357da75fb2854f82cad57a1609fadf2a22";
+            image = "ghcr.io/open-webui/open-webui:v0.14.3@sha256:2d24491fbd95f0a331d7e24ea1a12d9e88f50eaa0bc6fbe1f02d35d599367b7d";
 
             volumes = [
               "${cfg.volumes.data.path}:/app/backend/data"
