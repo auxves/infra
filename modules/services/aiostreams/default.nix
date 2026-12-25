@@ -50,7 +50,7 @@
 
           trakt-addon = {
             user = "root:root";
-            image = "ghcr.io/auxves/aiostreams-trakt-addon:v0.4.2@sha256:da824b1367230ea31c6b36f07864bc54721a0b67a1f567f0c54ecd1ee2af327e";
+            image = "ghcr.io/auxves/aiostreams-trakt-addon:v0.5.0@sha256:b62b1b31bbaffc8f1a592113ed03676a3ea61c6bb2c1003781ef78faaa5e7de6";
 
             volumes = [
               "${cfg.volumes.trakt-addon.path}:/data"
