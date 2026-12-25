@@ -107,7 +107,7 @@
 
           containers = {
             traefik = {
-              image = "traefik:v3.8.2@sha256:72627d0bb6cf903d5bf83bc5c7ed623172b1d1abc3dd750cc00fb8f6890fe531";
+              image = "traefik:v3.8.3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09";
 
               ports = lib.optionals (config.meta.addresses.internal.v6 != null) [
                 # Internal
