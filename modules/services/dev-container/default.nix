@@ -115,7 +115,8 @@
 
           users.users.root.openssh.authorizedKeys.keys = [
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINHiwuwSpFayBr5vka7mNjmFkPlKXK7bUkRYxJspY5WE auxves"
-            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBdVybiJ58SJHLY7wRVLwjAX675PBbRCzNjJ60ui5wFw dev-agent"
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBdVybiJ58SJHLY7wRVLwjAX675PBbRCzNjJ60ui5wFw auxves-agent"
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINdm2DDJXhxbA55IcEphEW+5RZfFSr5Rzq8aHOT321YP auxves-worker-bob"
           ];
 
           environment.systemPackages = with pkgs; [
