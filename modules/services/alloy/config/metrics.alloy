@@ -15,6 +15,11 @@ discovery.relabel "container_metrics" {
 	}
 
 	rule {
+		source_labels = ["__meta_docker_container_label_metrics_job"]
+		target_label  = "job"
+	}
+
+	rule {
 		source_labels = ["__meta_docker_container_name"]
 		regex         = "/(.*)"
 		target_label  = "container"
