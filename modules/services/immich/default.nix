@@ -7,16 +7,19 @@
       apps.immich = { lib', ... }: {
         volumes = {
           immich = { type = "zfs"; };
+          cache = { type = "ephemeral"; };
           postgres = { type = "zfs"; };
+
           ml = { type = "ephemeral"; };
         };
 
         containers = {
           immich = {
-            image = "ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440";
+            image = "ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907";
 
             volumes = [
               "${cfg.volumes.immich.path}:/usr/src/app/upload"
+              "${cfg.volumes.cache.path}:/cache"
             ];
 
             environment = {
@@ -35,7 +38,7 @@
           };
 
           machine-learning = {
-            image = "ghcr.io/immich-app/immich-machine-learning:v3.4.3-openvino@sha256:6f28fddebf819cd1f3e205773789459a622fdfdb2e3d0a76677c7fc26ba1d62e";
+            image = "ghcr.io/immich-app/immich-machine-learning:v4.0.1-openvino@sha256:c2134c95f5c721825a799852f27be7399bbb3fe84744425dc24ee9c998017ff4";
             volumes = [ "${cfg.volumes.ml.path}:/cache" ];
             extraOptions = [ "--device=/dev/dri" ];
           };
@@ -45,7 +48,7 @@
           };
 
           postgres = lib'.mkPostgres {
-            image = "ghcr.io/immich-app/postgres:16-vectorchord0.3.0@sha256:7ac7fc515326587697ca149a352cbb88ce19a904cd110c6b1d42af67c72603eb";
+            image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3";
             data = cfg.volumes.postgres.path;
             db = "immich";
             user = "immich";
