@@ -8,9 +8,10 @@
         names = lib.unique (
           [ "PATH" ]
           ++ lib.attrNames config.home.sessionVariables
+          ++ lib.attrNames config.home.sessionSearchVariables
           ++ (if hasOs
           then lib.attrNames osConfig.environment.variables
-          else [ "NIX_PROFILES" "NIX_SSL_CERT_FILE" ])
+          else [ "NIX_PROFILES" "NIX_SSL_CERT_FILE" "XDG_DATA_DIRS" ])
         );
 
         systemEnv =
