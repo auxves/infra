@@ -7,7 +7,9 @@
       apps.immich = { lib', ... }: {
         volumes = {
           immich = { type = "zfs"; };
+          cache = { type = "ephemeral"; };
           postgres = { type = "zfs"; };
+
           ml = { type = "ephemeral"; };
         };
 
@@ -17,6 +19,7 @@
 
             volumes = [
               "${cfg.volumes.immich.path}:/usr/src/app/upload"
+              "${cfg.volumes.cache.path}:/cache"
             ];
 
             environment = {
