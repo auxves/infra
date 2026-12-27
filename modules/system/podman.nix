@@ -23,6 +23,10 @@
       };
     };
 
+    environment.etc."containers/registries.conf".text = ''
+      unqualified-search-registries = ["docker.io"]
+    '';
+
     virtualisation.oci-containers.backend = "podman";
   };
 }
