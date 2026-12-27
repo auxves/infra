@@ -17,6 +17,6 @@
       nix-direnv.enable = true;
     };
 
-    home.stateVersion = "23.05";
+    home.stateVersion = "26.11";
   };
 }
