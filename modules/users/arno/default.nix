@@ -18,7 +18,7 @@
     };
   };
 
-  flake.modules.darwin.users-arno = { config, ... }: {
+  flake.modules.darwin.users-arno = { ... }: {
     imports = [
       inputs.self.modules.darwin.home
     ];
@@ -34,16 +34,6 @@
       ];
 
       system.primaryUser = "arno";
-
-      launchd.user.envVariables = {
-        PATH = inputs.self.lib.replaceAll
-          {
-            "$HOME" = config.home-manager.users.arno.home.homeDirectory;
-            "$USER" = "arno";
-          }
-          config.environment.systemPath;
-      }
-      // config.home-manager.users.arno.home.sessionVariables;
     };
   };
 }
