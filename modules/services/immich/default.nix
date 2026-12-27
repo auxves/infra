@@ -45,7 +45,7 @@
           };
 
           postgres = lib'.mkPostgres {
-            image = "ghcr.io/immich-app/postgres:16-vectorchord0.3.0@sha256:7ac7fc515326587697ca149a352cbb88ce19a904cd110c6b1d42af67c72603eb";
+            image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3";
             data = cfg.volumes.postgres.path;
             db = "immich";
             user = "immich";
