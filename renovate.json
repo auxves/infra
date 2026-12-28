@@ -30,6 +30,19 @@
       "addLabels": ["major-version"]
     },
     {
+      "matchPackageNames": [
+        "grafana/grafana",
+        "grafana/alloy",
+        "grafana/loki",
+        "prom/prometheus",
+        "ghcr.io/twin/gatus",
+        "quay.io/prometheus/node-exporter",
+        "quay.io/navidys/prometheus-podman-exporter",
+        "sfudeus/apcupsd_exporter"
+      ],
+      "addLabels": ["monitoring"]
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^v?0/",
       "automerge": true
