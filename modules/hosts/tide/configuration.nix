@@ -27,10 +27,10 @@
       enable = true;
       nssmdns4 = true;
       nssmdns6 = true;
-      publish = {
-        enable = true;
-        addresses = true;
-        workstation = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
+        publish-workstation = true;
       };
     };
 
@@ -70,7 +70,7 @@
       internal.v6 = "fd7a:115c:a1e0::3901:1456";
     };
 
-    system.stateVersion = "23.05";
+    system.stateVersion = "26.11";
   };
 
   flake.modules.homeManager.tide = { ... }: { };

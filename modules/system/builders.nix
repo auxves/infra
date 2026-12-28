@@ -38,7 +38,7 @@ let
       systems = mkOption {
         type = types.listOf types.str;
         default = [ config.nixpkgs.hostPlatform.system ]
-          ++ optionals pkgs.stdenv.isLinux config.boot.binfmt.emulatedSystems;
+          ++ optionals pkgs.stdenv.hostPlatform.isLinux config.boot.binfmt.emulatedSystems;
         description = "Supported target systems";
       };
 
@@ -56,8 +56,8 @@ let
 
       supportedFeatures = mkOption {
         type = types.listOf types.str;
-        default = optionals pkgs.stdenv.isLinux config.nix.settings.system-features
-          ++ optionals pkgs.stdenv.isDarwin [ "big-parallel" ];
+        default = optionals pkgs.stdenv.hostPlatform.isLinux config.nix.settings.system-features
+          ++ optionals pkgs.stdenv.hostPlatform.isDarwin [ "big-parallel" ];
         description = "Features to enable on remote builders";
       };
     };
@@ -66,7 +66,7 @@ let
       nix.settings.trusted-users = [ user ];
       users.users.${user} = {
         openssh.authorizedKeys.keys = [ clientPublicKey ];
-      } // lib.optionalAttrs pkgs.stdenv.isLinux {
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         isNormalUser = true;
         home = "/var/lib/${user}";
       };

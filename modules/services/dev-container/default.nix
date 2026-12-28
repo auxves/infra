@@ -68,7 +68,7 @@
             nix
           ];
 
-          system.stateVersion = "26.05";
+          system.stateVersion = "26.11";
 
           nix.registry = lib.mkForce (lib.mapAttrs (_: value: { flake = value; }) inputs.self.inputs);
 
