@@ -1,6 +1,6 @@
 {
   flake.overlays.patches = final: prev: {
-    yabai = prev.yabai.overrideAttrs (old: {
+    yabai = prev.yabai.overrideAttrs (_old: {
       version = "v7.14.0";
       src = final.fetchFromGitHub {
         owner = "Christian-SC26";
