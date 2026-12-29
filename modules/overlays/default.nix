@@ -9,6 +9,7 @@ in
 
     all = inputs.nixpkgs.lib.composeManyExtensions [
       overlays.default
+      overlays.patches
       inputs.fenix.overlays.default
     ];
 
