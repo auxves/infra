@@ -12,7 +12,7 @@
 
         containers = {
           affine = {
-            image = "ghcr.io/toeverything/affine:0.27.4@sha256:b649f5ce2384ffdf13c23bccf81d759e15973d59d0b0058af65d895a84373099";
+            image = "ghcr.io/toeverything/affine:0.27.5@sha256:972600b96043648d6ddc5587298d18ad020507c969c779475877157567d0c687";
 
             volumes = [
               "${cfg.volumes.data.path}:/root/.affine"
