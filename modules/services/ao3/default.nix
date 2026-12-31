@@ -15,7 +15,7 @@
 
         containers = {
           pocketbase = {
-            image = "ghcr.io/muchobien/pocketbase:0.40.6@sha256:9a0be68a80ca1348ba8d15f217b3f983be4c094b3c571a09b3ebdeb357259338";
+            image = "forge.auxves.dev/arno/ao3-super-db:v2.3.1@sha256:7a0c9860aeab43f7c950dc1b1c0cf4fc112ba2cde3178666806446df2b10c173";
 
             volumes = [
               "${cfg.volumes.pocketbase.path}:/pb_data"
