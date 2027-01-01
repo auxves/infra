@@ -15,7 +15,7 @@
 
         containers = {
           pocketbase = {
-            image = "forge.auxves.dev/arno/ao3-super-db:v2.3.1@sha256:7a0c9860aeab43f7c950dc1b1c0cf4fc112ba2cde3178666806446df2b10c173";
+            image = "forge.auxves.dev/arno/ao3-super-db:v2.3.2@sha256:0900b67e4d2f5a0ec5fe1da9ca7603188519a49892499c06d6e06b056f724fc0";
 
             volumes = [
               "${cfg.volumes.pocketbase.path}:/pb_data"
