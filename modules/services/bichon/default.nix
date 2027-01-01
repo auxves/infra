@@ -13,7 +13,7 @@
 
         containers = {
           bichon = {
-            image = "docker.io/rustmailer/bichon:2.4.10@sha256:0ff34c432c43ead9b5aed9dbe783c409606bc2d2ba8c1066c2715ef60ac566f8";
+            image = "docker.io/rustmailer/bichon:2.5.1@sha256:9e2f46ffbd693912398ff223195ad8139a8f61ba65b0d1396bedee0a115ab5e0";
 
             volumes = [
               "${cfg.volumes.data.path}:/data"
